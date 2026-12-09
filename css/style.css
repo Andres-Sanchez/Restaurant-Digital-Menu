@@ -589,7 +589,7 @@ li {
 }
 
 .flyer {
-    opacity: 0;
+    opacity: 0.01;
     transform: scale(0.98);
     transform-origin: top;
     max-width: 520px;

@@ -15,6 +15,11 @@ const heroHours = document.querySelector(".hero-hours");
 
 
 /* DISH PRELOADER*/
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
 const preloader = document.querySelector(".wrapper-ingredients");
 const lastIngredient = document.querySelector(".basil");
 
@@ -36,6 +41,14 @@ lastIngredient.addEventListener("animationend", () => {
 }, { once: true })
 
 const closeAnimation = () => {
+
+    if (reducedMotion.matches) {
+        preloader.style.display = "none";
+        flyer.classList.add("is-visible");
+        blockScroll();
+        return;
+    }
+
     if (pageReady && animationReady) {
         preloader.classList.add("is-invisible");
 
@@ -53,6 +66,10 @@ const closeAnimation = () => {
 }
 
 const blockScroll = () => {
+    if (reducedMotion.matches) {
+        document.body.style.overflow = "auto";
+    }
+
     flyer.addEventListener("transitionend", () => {
         document.body.style.overflow = "auto";
     })
